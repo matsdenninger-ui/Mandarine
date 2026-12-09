@@ -34,6 +34,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Der Selbsttest (tests/Zytrus.SelfTest) prüft auch interne Bausteine. -->
+    <InternalsVisibleTo Include="Zytrus.SelfTest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <!-- PDFsharp: recompresses images inside PDFs and merges PDFs.
          LIZENZ: Bleibt bewusst auf 6.2.4 (MIT). Ab 6.5.0 gilt AGPL oder eine kommerzielle Lizenz –
          NICHT aktualisieren, ohne das vorher zu klären. Exakte Version erzwingen: [6.2.4] -->
