@@ -184,7 +184,9 @@ public static class ActionRunner
             }
         }
 
-        if (merged.PageCount == 0) throw new UserFacingException(result.Warnings.FirstOrDefault() ?? "Keine Seiten erzeugt.");
+        // PDFsharp locks the document after Save – even PageCount throws then, so read it first.
+        int pageCount = merged.PageCount;
+        if (pageCount == 0) throw new UserFacingException(result.Warnings.FirstOrDefault() ?? "Keine Seiten erzeugt.");
 
         var dir = OutputPlanner.ResolveDirectory(set.BaseDirectory);
         var name = items.Count == 1 ? Path.GetFileNameWithoutExtension(items[0].SourcePath) + ".pdf" : (set.ContainerName ?? "Zusammengefasst") + ".pdf";
@@ -193,7 +195,7 @@ public static class ActionRunner
             output = OutputPlanner.UniquePath(dir, Path.GetFileNameWithoutExtension(name) + "_neu.pdf");
         merged.Save(output);
 
-        result.Title = $"PDF mit {merged.PageCount} Seite{(merged.PageCount == 1 ? "" : "n")} erstellt";
+        result.Title = $"PDF mit {pageCount} Seite{(pageCount == 1 ? "" : "n")} erstellt";
         result.Outputs.Add(output);
         result.BytesAfter = new FileInfo(output).Length;
         result.Detail = Format.Size(result.BytesAfter);

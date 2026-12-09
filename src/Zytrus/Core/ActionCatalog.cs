@@ -29,8 +29,8 @@ public static class ActionCatalog
     /// <summary>One-line explanation, with the current limits filled in.</summary>
     public static string Describe(ProcessAction action, AppSettings s) => action switch
     {
-        ProcessAction.EmailCompress => $"kleiner ohne sichtbaren Verlust · zusammen ≤ {Format.Megabytes(s.TargetMegabytes)}",
-        ProcessAction.EmailCompressSmall => $"stark verkleinert · zusammen ≤ {Format.Megabytes(s.SmallTargetMegabytes)}",
+        ProcessAction.EmailCompress => $"kleiner, Qualität bleibt · ≤ {Format.Megabytes(s.TargetMegabytes)}",
+        ProcessAction.EmailCompressSmall => $"so klein wie möglich · ≤ {Format.Megabytes(s.SmallTargetMegabytes)}",
         ProcessAction.ConvertJpeg => "Bilder, PDF-/Office-Seiten, Video-Vorschau",
         ProcessAction.ConvertPng => "verlustfrei – auch PDF- und Office-Seiten",
         ProcessAction.ImagesToPdf => "Bilder, PDFs und Office-Dateien zusammen",

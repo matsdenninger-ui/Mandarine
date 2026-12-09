@@ -19,13 +19,18 @@ Nach jeder Aktion: dezenter Systemton, Toast unten rechts, **Ergebnis in der Zwi
 
 ## Was beim Komprimieren passiert
 
-1. **Verlustfreier Durchgang:** EXIF/GPS, XMP, IPTC und Kommentare werden aus JPEG/PNG entfernt, ohne die Bilddaten anzufassen (Ausrichtung bleibt erhalten). HEIC/WebP/AVIF/TIFF/BMP werden in JPEG (oder PNG bei Transparenz) umgewandelt. Passt es danach, ist man fertig.
-2. **Qualitätsleiter** für Bilder, PDFs und Office-Dateien, Stufe für Stufe von sanft nach kräftig:
-   - Bilder: Farbprofil → sRGB, lange Kante 3200 → 800 px, JPEG-Qualität 85 → 56.
-   - PDFs: eingebettete Fotos mit 200 → 96 dpi neu kodiert (Text bleibt markierbar); erst wenn das nicht reicht, wird die PDF als Bild-PDF neu aufgebaut.
-   - Word/PowerPoint/Excel: Bilder in `*/media/` werden verkleinert, Dateinamen bleiben gleich.
-3. **Videos** bekommen das verbleibende Budget, nach Laufzeit aufgeteilt, und werden mit dem Windows-eigenen Media-Foundation-Encoder (Hardware-beschleunigt) in H.264/AAC-MP4 umgewandelt. 60-fps-Clips werden auf 30 fps halbiert, die Auflösung folgt der Bitrate (1080p → 480p).
-4. **Ordner, ZIPs und mehr als 10 Dateien** werden zu einem ZIP gebündelt. Enthaltene ZIPs werden ausgepackt, deren Inhalt mitkomprimiert und wieder gepackt.
+„Für E-Mail“ macht **jede Datei kleiner, wenn das ohne sichtbaren Verlust deutlich spart** – nicht erst, wenn das Limit überschritten ist – und sorgt dafür, dass alles zusammen unter das Limit passt. Bringt Verkleinern weniger als 10 %, bleibt das Original („Schon optimal“).
+
+1. **Verlustfreier Durchgang:** EXIF/GPS, XMP, IPTC und Kommentare werden aus JPEG/PNG entfernt, ohne die Bilddaten anzufassen (Ausrichtung bleibt erhalten). HEIC/WebP/AVIF/TIFF/BMP werden in JPEG (oder PNG bei Transparenz) umgewandelt.
+2. **Erste Stufe – immer:**
+   - Bilder: Farbprofil → sRGB, lange Kante höchstens 3200 px, JPEG-Qualität 85. Screenshots bleiben PNG, solange JPEG nicht viel kleiner wäre.
+   - PDFs: eingebettete Fotos mit 200 dpi neu kodiert (Text bleibt markierbar).
+   - Word/PowerPoint/Excel: Bilder in `*/media/` auf 2048 px, Dateinamen bleiben gleich.
+3. **Weitere Stufen – nur solange alles zusammen noch über dem Limit liegt:** Bilder bis 800 px / Qualität 56, PDFs bis 96 dpi und zuletzt als Bild-PDF, Office-Bilder bis 800 px.
+4. **Videos** werden auf höchstens 6 Mbit/s gedeckelt (Full HD sieht in der Mail damit gleich aus) und bekommen das verbleibende Budget, nach Laufzeit aufgeteilt. Umgewandelt wird mit dem Windows-eigenen Media-Foundation-Encoder in H.264/AAC-MP4; 60-fps-Clips werden auf 30 fps halbiert, die Auflösung folgt der Bitrate (1080p → 360p), Hochkant-Videos bleiben hochkant.
+5. **Große Tabellen, Texte, Logs** werden gezippt, wenn das spürbar hilft. **Ordner, ZIPs und mehr als 10 Dateien** werden zu einem ZIP gebündelt; enthaltene ZIPs werden ausgepackt, ihr Inhalt mitkomprimiert und wieder gepackt.
+
+**„Extra klein“** geht von Anfang an kräftiger ran: Fotos höchstens 1600 px, PDFs ~120 dpi, Office-Bilder 1280 px, Videos höchstens 2 Mbit/s – und alles zusammen unter 6 MB.
 
 Warum 17 MB statt 25 MB? Mails werden Base64-kodiert verschickt (+ ~37 %). 17 MB Dateien ergeben ≈ 24 MB auf dem Server – das passt bei Gmail, Outlook.com und iCloud. Für Firmen-Exchange (oft 10 MB) gibt es im Tray-Menü die Stufe „≤ 6 MB“.
 
@@ -95,6 +100,7 @@ src/Zytrus/
    ├─ TrayIcon.cs             Infobereich-Symbol und Schnellmenü
    ├─ JobRunner.cs            Warteschlange, Zwischenablage, Explorer, Ton
    └─ Theme.xaml / Theme.cs   Hell/Dunkel nach Windows-Einstellung
+tests/Zytrus.SelfTest/        Selbsttest auf Windows (siehe unten), wird nicht ausgeliefert
 ```
 
 Einzige externe Abhängigkeit: [PDFsharp](https://github.com/empira/PDFsharp) (MIT). Bild, Video, PDF-Rendering und OCR kommen aus Windows selbst. Lizenzhinweise: `THIRD-PARTY-NOTICES.txt`.
@@ -122,19 +128,20 @@ PDFsharp ist bewusst auf Version 6.2.4 festgelegt: Ab 6.5 gilt AGPL oder eine ko
 
 ## Grenzen
 
-- Anhänge, die man direkt **aus Outlook** zieht, sind virtuelle Dateien (kein Dateipfad) – erst speichern, dann ziehen.
+- Anhänge, die man direkt **aus Outlook** oder Bilder aus dem Browser zieht, sind virtuelle Dateien – Zytrus speichert sie kurz im Temp-Ordner zwischen; das Ergebnis landet dann in `Downloads\Zytrus`.
 - .7z/.rar werden unverändert übernommen (nur ZIP wird neu gepackt).
 - Schwärzen basiert auf Texterkennung: Ergebnis vor dem Versand kurz ansehen. Geschwärzte PDFs sind Bild-PDFs, damit unter den Balken wirklich nichts mehr steht.
 - Ein Video, das selbst bei ~220 kbit/s nicht ins Limit passt, wird nicht verunstaltet – Zytrus meldet das und empfiehlt einen Freigabe-Link.
 
-## Testliste nach dem ersten Build
+## Selbsttest
 
-Der Code wurde ohne Windows-Compiler geschrieben; bitte einmal durchgehen:
+Bei jedem Push auf `zytrus` führt GitHub Actions zusätzlich `tests/Zytrus.SelfTest` auf einem echten Windows aus: Er erzeugt Testdateien (Handyfoto mit GPS, 12 Fotos, Scan-PDF, PDF mit Text, Word-Datei, CSV, Ordner, ZIP, drei Videos), schickt jede Funktion darüber und prüft das Ergebnis (Größe, Seitenzahl, Drehung, Ton, Metadaten weg, Schwärzungen gefunden …). Außerdem zeichnet er die Zitrone. Bericht und Bilder liegen danach auf dem Branch **`zytrus-test`** (`bericht.md`, `bilder/`).
 
-1. Start → Tray-Symbol und Willkommens-Toast erscheinen. Klick aufs Symbol → Einstellungen mit Zitronen-Vorschau; Glas-Regler ändern die Vorschau.
-2. Im Explorer 3 Fotos markieren, ziehen, ⇧ drücken → Zitrone unter dem Cursor, die Stücke zeigen den Hintergrund verschwommen und am Rand gebrochen; auf „E-Mail“ loslassen → Toast, Strg+V in Outlook fügt sie ein.
-3. iPhone-Foto (.heic) und ein hochkant aufgenommenes JPEG: Ergebnis steht richtig herum, Eigenschaften → Details zeigen kein GPS mehr.
-4. Hochkant-Handyvideo (> 25 MB): Ergebnis-MP4 liegt unter dem Limit und wird **aufrecht** abgespielt.
-5. Gescannte PDF (> 25 MB) und eine PowerPoint mit vielen Fotos.
-6. Screenshot mit E-Mail-Adresse auf „Sensibles schwärzen“ ziehen.
-7. Rechtsklick → Senden an → *Zytrus – Optionen*.
+Lokal: `dotnet run --project tests/Zytrus.SelfTest -- bericht videos arbeit` (der Arbeitsordner darf nicht im Temp-Ordner liegen).
+
+Was der Selbsttest nicht abdeckt und einmal von Hand geprüft werden sollte:
+
+1. Im Explorer 3 Fotos markieren, ziehen, ⇧ drücken → Zitrone unter dem Cursor; auf „E-Mail“ loslassen → Toast, Strg+V in Outlook fügt sie ein.
+2. iPhone-Foto (.heic) und iPhone-Video (HEVC) – brauchen die HEIF-/HEVC-Erweiterungen aus dem Microsoft Store.
+3. Word/PowerPoint → PDF/JPEG mit installiertem Office.
+4. Rechtsklick → Senden an → *Zytrus – Optionen*.

@@ -790,6 +790,15 @@ internal static class Tests
             Samples.WritePng(Path.Combine(pictures, "zitrone.png"), snapshot);
             ctx.Note($"Glas in {watch.ElapsedMilliseconds} ms berechnet, Bild: bilder/zitrone.png");
 
+            // Same fruit while a file hovers over "E-Mail": the middle explains the function.
+            view.Hover = 0;
+            grid.UpdateLayout();
+            var hover = new RenderTargetBitmap(size, size, 96, 96, PixelFormats.Pbgra32);
+            hover.Render(grid);
+            hover.Freeze();
+            Samples.WritePng(Path.Combine(pictures, "zitrone_hover.png"), hover);
+            view.Hover = CitrusView.None;
+
             ctx.Check(view.HitTest(new Point(size / 2.0, size / 2.0)) == CitrusView.CenterHit, "Mitte wird nicht erkannt");
             int top = view.HitTest(new Point(size / 2.0, size * 0.22));
             ctx.Check(top == 0, $"Oberstes Stück nicht erkannt (Treffer {top})");
