@@ -60,6 +60,8 @@ public static class OutputPlanner
     {
         if (set.ContainerName != null && set.Items.All(i => i.RelativePath.StartsWith(set.ContainerName, StringComparison.OrdinalIgnoreCase)))
             return set.ContainerName + suffix + ".zip";
+        if (set.Items.Count == 1)
+            return Path.GetFileNameWithoutExtension(set.Items[0].SourcePath) + suffix + ".zip"; // e.g. a big table, zipped
         var folder = Path.GetFileName(set.BaseDirectory.TrimEnd('\\'));
         return (string.IsNullOrEmpty(folder) ? "Anhänge" : folder) + suffix + ".zip";
     }

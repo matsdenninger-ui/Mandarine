@@ -20,7 +20,7 @@ public static class ActionRunner
             return action switch
             {
                 ProcessAction.EmailCompress => await EmailPipeline.RunAsync(paths, workDir, SettingsStore.Current.TargetMegabytes, progress, ct),
-                ProcessAction.EmailCompressSmall => await EmailPipeline.RunAsync(paths, workDir, SettingsStore.Current.SmallTargetMegabytes, progress, ct),
+                ProcessAction.EmailCompressSmall => await EmailPipeline.RunAsync(paths, workDir, SettingsStore.Current.SmallTargetMegabytes, CompressionStrength.Small, progress, ct),
                 ProcessAction.ConvertJpeg => await ConvertAsync(paths, workDir, toPng: false, progress, ct),
                 ProcessAction.ConvertPng => await ConvertAsync(paths, workDir, toPng: true, progress, ct),
                 ProcessAction.ImagesToPdf => await ToPdfAsync(paths, workDir, progress, ct),

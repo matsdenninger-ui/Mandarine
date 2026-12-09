@@ -67,24 +67,39 @@ internal static class VideoCompressor
     }
 
     /// <summary>Bytes needed at the lowest acceptable quality (used to decide if a video can fit at all).</summary>
-    public static long MinimumBytes(VideoInfo info) =>
-        (long)(Math.Max(1, info.Duration.TotalSeconds) * (MinVideoKbps + (info.HasAudio ? 64 : 0)) * 1000 / 8 / 0.93);
+    public static long MinimumBytes(VideoInfo info) => BytesAt(info, MinVideoKbps);
 
+    /// <summary>Bytes the video takes at the given video bitrate (plus audio and container headroom).</summary>
+    public static long CapBytes(VideoInfo info, double videoKbps) => BytesAt(info, videoKbps);
+
+    static long BytesAt(VideoInfo info, double videoKbps)
+    {
+        double audio = info.HasAudio ? AudioKbps(videoKbps + 96) : 0;
+        return (long)(Math.Max(1, info.Duration.TotalSeconds) * (videoKbps + audio) * 1000 / 8 / 0.93);
+    }
+
+    /// <summary>
+    /// The Media Foundation AAC encoder only accepts 96, 128, 160 or 192 kbit/s – anything else (e.g. 64) makes the
+    /// whole transcode fail. So 96 is the floor.
+    /// </summary>
+    static uint AudioKbps(double totalKbps) => totalKbps >= 1500 ? 128u : 96u;
+
+    /// <param name="maxVideoKbps">Quality cap for H.264; HEVC gets 70 % of it for the same look.</param>
     public static async Task<long> TranscodeAsync(
-        string sourcePath, string destinationPath, VideoInfo info, long targetBytes, bool preferHevc,
+        string sourcePath, string destinationPath, VideoInfo info, long targetBytes, double maxVideoKbps, bool preferHevc,
         IProgress<double>? progress, CancellationToken ct)
     {
         double seconds = Math.Max(1, info.Duration.TotalSeconds);
         double totalKbps = targetBytes * 8.0 / 1000.0 / seconds * 0.93; // container + rate-control headroom
-        uint audioKbps = !info.HasAudio ? 0u : totalKbps >= 1500 ? 128u : totalKbps >= 600 ? 96u : 64u;
+        uint audioKbps = info.HasAudio ? AudioKbps(totalKbps) : 0u;
         double videoKbps = totalKbps - audioKbps;
 
-        if (videoKbps < MinVideoKbps)
+        if (videoKbps < MinVideoKbps * 0.97)
             throw new UserFacingException(
                 $"Das Video ist zu lang für das E-Mail-Limit (mind. {Format.Size(MinimumBytes(info))} nötig). " +
                 "Tipp: Video kürzen oder über einen Freigabe-Link senden.");
 
-        videoKbps = Math.Min(videoKbps, preferHevc ? 4500 : 6500); // more doesn't look better for mail
+        videoKbps = Math.Min(Math.Max(videoKbps, MinVideoKbps * 0.97), preferHevc ? maxVideoKbps * 0.7 : maxVideoKbps);
         double equivalent = preferHevc ? videoKbps * 1.4 : videoKbps;
         int maxEdge = equivalent >= 4500 ? 1920 : equivalent >= 2000 ? 1280 : equivalent >= 900 ? 960 : equivalent >= 500 ? 854 : 640;
         var (w, h) = Fit(info.Width, info.Height, maxEdge);
