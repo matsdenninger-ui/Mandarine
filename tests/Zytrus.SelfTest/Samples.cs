@@ -151,44 +151,111 @@ internal static class Samples
 
     // ---- image files ---------------------------------------------------------------------------
 
-    /// <summary>JPEG like a phone writes it: EXIF with camera, artist, GPS position and an orientation flag.</summary>
+    /// <summary>
+    /// JPEG like a phone writes it: EXIF with camera, artist, GPS position and an orientation flag, plus an XMP packet
+    /// and a comment. The segments are built by hand (WIC refuses to write some of them from scratch).
+    /// </summary>
     public static void WriteJpeg(string path, BitmapSource image, int quality, ushort orientation = 1, bool privateData = false)
     {
-        BitmapMetadata? meta = null;
-        if (privateData || orientation != 1)
+        var jpeg = ImageCodec.EncodeJpeg(image, quality);
+        if (!privateData && orientation == 1)
         {
-            meta = new BitmapMetadata("jpg");
-            TrySet(meta, "/app1/ifd/{ushort=274}", orientation);
-            if (privateData)
-            {
-                TrySet(meta, "/app1/ifd/{ushort=271}", "ZytrusTestKamera");
-                TrySet(meta, "/app1/ifd/{ushort=315}", Marker);
-                TrySet(meta, "/app1/ifd/gps/{ushort=1}", "N");
-                TrySet(meta, "/app1/ifd/gps/{ushort=2}", new[] { Rational(52, 1), Rational(31, 1), Rational(1234, 100) });
-                TrySet(meta, "/app1/ifd/gps/{ushort=3}", "E");
-                TrySet(meta, "/app1/ifd/gps/{ushort=4}", new[] { Rational(13, 1), Rational(24, 1), Rational(5678, 100) });
-                TrySet(meta, "/com/TextEntry", Marker);
-            }
+            File.WriteAllBytes(path, jpeg);
+            return;
         }
 
-        var encoder = new JpegBitmapEncoder { QualityLevel = quality };
-        encoder.Frames.Add(BitmapFrame.Create(image, null, meta, null));
-        using var fs = new FileStream(path, FileMode.Create, FileAccess.Write);
-        encoder.Save(fs);
+        var segments = new List<byte[]> { ExifSegment(orientation, privateData) };
+        if (privateData)
+        {
+            var xmp = Encoding.ASCII.GetBytes("http://ns.adobe.com/xap/1.0/\0").Concat(Encoding.UTF8.GetBytes(
+                "<x:xmpmeta xmlns:x=\"adobe:ns:meta/\"><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\">" +
+                "<rdf:Description xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><dc:creator><rdf:Seq><rdf:li>" + Marker +
+                "</rdf:li></rdf:Seq></dc:creator></rdf:Description></rdf:RDF></x:xmpmeta>")).ToArray();
+            segments.Add(Segment(0xE1, xmp));
+            segments.Add(Segment(0xFE, Encoding.ASCII.GetBytes("Aufgenommen von " + Marker)));
+        }
+
+        // Insert after SOI and the JFIF APP0 segment the encoder writes.
+        int insertAt = 2;
+        if (jpeg.Length > 6 && jpeg[2] == 0xFF && jpeg[3] == 0xE0) insertAt = 4 + ((jpeg[4] << 8) | jpeg[5]);
+        using var output = new MemoryStream(jpeg.Length + 2048);
+        output.Write(jpeg, 0, insertAt);
+        foreach (var segment in segments) output.Write(segment, 0, segment.Length);
+        output.Write(jpeg, insertAt, jpeg.Length - insertAt);
+        File.WriteAllBytes(path, output.ToArray());
     }
 
-    static ulong Rational(uint numerator, uint denominator) => ((ulong)denominator << 32) | numerator;
-
-    static void TrySet(BitmapMetadata meta, string query, object value)
+    static byte[] Segment(byte marker, byte[] payload)
     {
-        try
+        int length = payload.Length + 2;
+        return new byte[] { 0xFF, marker, (byte)(length >> 8), (byte)length }.Concat(payload).ToArray();
+    }
+
+    sealed record IfdEntry(ushort Tag, ushort Type, uint Count, byte[] Data);
+
+    /// <summary>APP1 "Exif": IFD0 (make, orientation, artist, GPS pointer) and a GPS IFD (52.52° N, 13.41° E). Big-endian.</summary>
+    static byte[] ExifSegment(ushort orientation, bool privateData)
+    {
+        static byte[] Ascii(string text) => Encoding.ASCII.GetBytes(text + "\0");
+        static byte[] U16(ushort v) => new[] { (byte)(v >> 8), (byte)v };
+        static byte[] U32(uint v) => new[] { (byte)(v >> 24), (byte)(v >> 16), (byte)(v >> 8), (byte)v };
+        static byte[] Rationals(params (uint N, uint D)[] values) => values.SelectMany(r => U32(r.N).Concat(U32(r.D))).ToArray();
+
+        var ifd0 = new List<IfdEntry>();
+        var gps = new List<IfdEntry>();
+        if (privateData) ifd0.Add(new IfdEntry(0x010F, 2, 17, Ascii("ZytrusTestKamera")));
+        ifd0.Add(new IfdEntry(0x0112, 3, 1, U16(orientation)));
+        if (privateData)
         {
-            meta.SetQuery(query, value);
+            var artist = Ascii(Marker);
+            ifd0.Add(new IfdEntry(0x013B, 2, (uint)artist.Length, artist));
+            ifd0.Add(new IfdEntry(0x8825, 4, 1, U32(0))); // GPS IFD offset, filled in below
+            gps.Add(new IfdEntry(0x0000, 1, 4, new byte[] { 2, 2, 0, 0 }));
+            gps.Add(new IfdEntry(0x0001, 2, 2, Ascii("N")));
+            gps.Add(new IfdEntry(0x0002, 5, 3, Rationals((52, 1), (31, 1), (1234, 100))));
+            gps.Add(new IfdEntry(0x0003, 2, 2, Ascii("E")));
+            gps.Add(new IfdEntry(0x0004, 5, 3, Rationals((13, 1), (24, 1), (5678, 100))));
         }
-        catch (Exception ex)
+
+        int ifd0Offset = 8;
+        int gpsOffset = ifd0Offset + 2 + ifd0.Count * 12 + 4;
+        int dataOffset = gpsOffset + (gps.Count > 0 ? 2 + gps.Count * 12 + 4 : 0);
+        int pointer = ifd0.FindIndex(e => e.Tag == 0x8825);
+        if (pointer >= 0) ifd0[pointer] = ifd0[pointer] with { Data = U32((uint)gpsOffset) };
+
+        var tiff = new List<byte>();
+        var data = new List<byte>();
+        tiff.AddRange(new byte[] { 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08 });
+
+        void WriteIfd(List<IfdEntry> entries)
         {
-            Console.WriteLine($"  (Testdaten: Metadatum {query} nicht schreibbar: {ex.Message})");
+            tiff.AddRange(U16((ushort)entries.Count));
+            foreach (var e in entries)
+            {
+                tiff.AddRange(U16(e.Tag));
+                tiff.AddRange(U16(e.Type));
+                tiff.AddRange(U32(e.Count));
+                if (e.Data.Length <= 4)
+                {
+                    tiff.AddRange(e.Data);
+                    for (int i = e.Data.Length; i < 4; i++) tiff.Add(0);
+                }
+                else
+                {
+                    tiff.AddRange(U32((uint)(dataOffset + data.Count)));
+                    data.AddRange(e.Data);
+                    if (data.Count % 2 == 1) data.Add(0);
+                }
+            }
+            tiff.AddRange(U32(0)); // no next IFD
         }
+
+        WriteIfd(ifd0);
+        if (gps.Count > 0) WriteIfd(gps);
+        tiff.AddRange(data);
+
+        var payload = Encoding.ASCII.GetBytes("Exif\0\0").Concat(tiff).ToArray();
+        return Segment(0xE1, payload);
     }
 
     /// <summary>PNG, optionally with a tEXt chunk holding the marker.</summary>

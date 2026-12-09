@@ -2,7 +2,7 @@ name: Build Zytrus
 
 on:
   push:
-    branches-ignore: [zytrus-exe, zytrus-test]
+    branches-ignore: [zytrus-exe, '**-test']
   workflow_dispatch:
 
 permissions:
@@ -55,7 +55,7 @@ jobs:
           git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" zytrus-exe
 
   # Selbsttest: jede Funktion mit erzeugten Testdateien auf einem echten Windows ausprobieren.
-  # Der Bericht landet auf dem Branch "zytrus-test" (bericht.md + bilder/).
+  # Der Bericht landet auf dem Branch "<branch>-test", für zytrus also "zytrus-test" (bericht.md + bilder/).
   selftest:
     runs-on: windows-latest
     timeout-minutes: 40
@@ -105,10 +105,11 @@ jobs:
             "# Selbsttest lief nicht durch`n`nCommit ${{ github.sha }} - Build- oder Startfehler, siehe konsole.txt." | Set-Content (Join-Path $r 'bericht.md')
           }
           Set-Location $r
-          git init -q -b zytrus-test
+          $branch = "${{ github.ref_name }}-test"
+          git init -q -b $branch
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Selbsttest ${{ github.sha }}"
-          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" zytrus-test
+          git push --force "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" $branch
 
       - uses: actions/upload-artifact@v4
         if: always()
@@ -120,5 +121,5 @@ jobs:
         if: steps.selftest.outcome == 'failure'
         shell: pwsh
         run: |
-          Write-Host "::error::Selbsttest mit Fehlern - Details in bericht.md auf dem Branch zytrus-test"
+          Write-Host "::error::Selbsttest mit Fehlern - Details in bericht.md auf dem Branch ${{ github.ref_name }}-test"
           exit 1
