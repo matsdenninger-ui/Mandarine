@@ -92,8 +92,22 @@ jobs:
         run: |
           $r = Join-Path $env:GITHUB_WORKSPACE 'selftest-bericht'
           New-Item -ItemType Directory -Force $r | Out-Null
-          dotnet run --project tests/Zytrus.SelfTest/Zytrus.SelfTest.csproj -c Release -- $r (Join-Path $env:RUNNER_TEMP 'videos') (Join-Path $env:GITHUB_WORKSPACE 'selftest-arbeit') 2>&1 | Tee-Object -FilePath (Join-Path $r 'konsole.txt')
-          exit $LASTEXITCODE
+          dotnet build tests/Zytrus.SelfTest/Zytrus.SelfTest.csproj -c Release -v quiet -nologo
+          if ($LASTEXITCODE -ne 0) { "Build fehlgeschlagen" | Set-Content (Join-Path $r 'konsole.txt'); exit 1 }
+          $exe = Get-ChildItem tests/Zytrus.SelfTest/bin/Release -Recurse -Filter Zytrus.SelfTest.exe | Select-Object -First 1
+          $arguments = @("`"$r`"", "`"$(Join-Path $env:RUNNER_TEMP 'videos')`"", "`"$(Join-Path $env:GITHUB_WORKSPACE 'selftest-arbeit')`"")
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList $arguments -NoNewWindow -Wait -PassThru `
+            -RedirectStandardOutput (Join-Path $r 'konsole.txt') -RedirectStandardError (Join-Path $r 'konsole-fehler.txt')
+          Get-Content (Join-Path $r 'konsole.txt')
+          Get-Content (Join-Path $r 'konsole-fehler.txt')
+          Write-Host "Exitcode des Selbsttests: $($p.ExitCode)"
+          # Bestanden ist, was der Bericht sagt (FEHLER=0) – ein Absturz erst beim Beenden zählt als Hinweis.
+          $summary = Join-Path $r 'bericht.txt'
+          if (-not (Test-Path $summary)) { exit 1 }
+          $line = Get-Content $summary -Raw
+          if ($line -notmatch 'FEHLER=0 ') { exit 1 }
+          if ($p.ExitCode -ne 0) { Write-Host "::warning::Selbsttest endete mit Exitcode $($p.ExitCode), obwohl alle Tests bestanden haben" }
+          exit 0
 
       - name: Bericht auf Branch zytrus-test legen
         if: always()

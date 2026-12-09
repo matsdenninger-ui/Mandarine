@@ -61,6 +61,8 @@ internal static class Program
         h.WriteReport(Path.Combine(reportDir, "bericht.md"), commit, environment, logTail);
         int failures = h.Results.Count(r => r.Outcome == Outcome.Fehler);
         Console.WriteLine($"Fertig: {h.Results.Count} Tests, {failures} Fehler.");
+        Console.Out.Flush();
+        System.Windows.Threading.Dispatcher.CurrentDispatcher.InvokeShutdown();
         return failures;
     }
 
