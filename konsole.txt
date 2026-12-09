@@ -1,0 +1,62 @@
+Umgebung: Windows: Microsoft Windows 10.0.26100 (X64)
+Umgebung: .NET: .NET 10.0.16
+Umgebung: Texterkennung (OCR): en-US
+Umgebung: Microsoft Office: nicht installiert
+Erzeuge Testdateien …
+Testdateien fertig nach 5 s
+  IMG_4711.jpg 4,4 MB
+  12 Fotos zusammen 52,4 MB
+  Scan_6_Seiten.pdf 18,9 MB
+  Rechnung.pdf 4,5 MB
+  Bericht.docx 8,7 MB
+  scan.tif 12,4 MB
+  Export.csv 25,0 MB
+  Videos: clip_hochkant.mov 43,5 MB, clip_kurz.mp4 9,8 MB, clip_60fps.mp4 9,7 MB
+[OK] E-Mail (17 MB) / Handyfoto 12 MP mit GPS, hochkant (0.4 s) „1 Datei bereit“ 4,4 MB → 949 KB · 4,4 MB → 949 KB
+[OK] E-Mail (17 MB) / 12 Fotos (~55 MB) → ZIP unter 17 MB (1.6 s) „ZIP bereit · 12 Dateien“ 52,4 MB → 11,1 MB · 52,4 MB → 11,1 MB
+[OK] E-Mail (17 MB) / Ordner „Urlaub“ (Fotos, Word, Text) (0.7 s) „ZIP bereit · 6 Dateien“ 26,2 MB → 4,2 MB · Urlaub/Notizen.txt, Urlaub/Reiseplan.docx, Urlaub/Strand_1.jpg, Urlaub/Strand_2.jpg, Urlaub/Tag 2/Strand_3.jpg, Urlaub/Tag 2/Strand_4.jpg
+[OK] E-Mail (17 MB) / ZIP-Datei mit Fotos (0.8 s) „ZIP bereit · 6 Dateien“ 26,2 MB → 4,2 MB
+[OK] E-Mail (17 MB) / Scan-PDF 6 Seiten (1.0 s) „1 Datei bereit“ 18,9 MB → 2,1 MB · 18,9 MB → 2,1 MB
+[OK] E-Mail (17 MB) / PDF mit Text und Bild (0.1 s) „1 Datei bereit“ 4,5 MB → 158 KB · 4,5 MB → 158 KB
+[OK] E-Mail (17 MB) / Word-Datei mit 2 Fotos (0.3 s) „1 Datei bereit“ 8,7 MB → 531 KB · 8,7 MB → 531 KB
+[OK] E-Mail (17 MB) / Kleines Bild (100 KB) (0.0 s) „Schon optimal“ 63 KB – kleiner geht’s nicht ohne Qualitätsverlust, Original wird verwendet
+[OK] E-Mail (17 MB) / PNG-Bildschirmfoto (0.0 s) „1 Datei bereit“ 165 KB → 165 KB · Bildschirmfoto_email.png: 165 KB → 165 KB
+[OK] E-Mail (17 MB) / PNG mit Transparenz (0.1 s) „Schon optimal“ 293 KB – kleiner geht’s nicht ohne Qualitätsverlust, Original wird verwendet
+[OK] E-Mail (17 MB) / TIFF und BMP → JPEG (0.1 s) „2 Dateien bereit“ 15,5 MB → 904 KB
+[OK] E-Mail (17 MB) / Große CSV-Tabelle (25 MB) (1.2 s) „ZIP bereit · 1 Datei“ 25,0 MB → 5,9 MB · Export_email.zip 5,9 MB
+[OK] E-Mail (17 MB) / Video 30 s Full HD, hochkant (MOV) (9.7 s) „1 Datei bereit“ 43,5 MB → 15,8 MB · 43,5 MB → 15,8 MB, 1280×720, Drehung 270° (Quelle 270°), 30 fps, Ton: ja
+[OK] E-Mail (17 MB) / Kurzes Video mit hoher Bitrate (passt schon) (1.9 s) „1 Datei bereit“ 9,8 MB → 4,0 MB · 9,8 MB → 4,0 MB
+[OK] E-Mail (17 MB) / Video 60 fps ohne Ton, Ziel 3 MB (2.1 s) „1 Datei bereit“ 9,7 MB → 2,9 MB · 9,7 MB → 2,9 MB, 30 fps
+[OK] E-Mail (17 MB) / Video 30 s mit Ton, knappes Ziel 2 MB (5.6 s) „1 Datei bereit“ 43,5 MB → 1,9 MB · 1,9 MB, 640×360
+[OK] E-Mail (17 MB) / Gemischt: Foto, PDF, Word, Video (9.6 s) „4 Dateien bereit“ 75,5 MB → 15,9 MB · 75,5 MB → 15,9 MB in 4 Datei(en)
+[OK] Extra klein (6 MB) / Handyfoto 12 MP (0.2 s) „1 Datei bereit“ 4,4 MB → 92 KB · 4,4 MB → 92 KB, 1200×1600
+[OK] Extra klein (6 MB) / 12 Fotos (1.2 s) „ZIP bereit · 12 Dateien“ 52,4 MB → 1,1 MB
+[OK] Extra klein (6 MB) / Scan-PDF 6 Seiten (0.6 s) „1 Datei bereit“ 18,9 MB → 419 KB · 18,9 MB → 419 KB
+[OK] Extra klein (6 MB) / Video 30 s Full HD (8.2 s) „1 Datei bereit“ 43,5 MB → 5,6 MB · 5,6 MB, 960×540
+[OK] In JPEG umwandeln / PNG mit Transparenz (0.1 s) „In JPEG umgewandelt“ 1 Datei · 109 KB
+[OK] In JPEG umwandeln / TIFF (0.1 s) 12,4 MB → 1,2 MB
+[OK] In JPEG umwandeln / PDF → ein Bild pro Seite (1.1 s) „In JPEG umgewandelt“ 2 Dateien · 184 KB
+[HINWEIS] In JPEG umwandeln / Word-Datei (ohne Office) (0.2 s) „In JPEG umgewandelt“ 1 Datei · 67 KB · Warnungen: Bericht.docx: Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+::warning title=In JPEG umwandeln / Word-Datei (ohne Office)::„In JPEG umgewandelt“ 1 Datei · 67 KB · Warnungen%3A Bericht.docx%3A Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+[OK] In JPEG umwandeln / Video → Vorschaubild (0.2 s) „In JPEG umgewandelt“ 1 Datei · 125 KB
+[OK] In PNG umwandeln / JPEG hochkant (1.0 s) 3024×4032, 12,3 MB
+[OK] In PNG umwandeln / PDF → ein Bild pro Seite (0.3 s) 
+[OK] Alles zu einer PDF / 3 Bilder + 2 PDFs (0.5 s) „PDF mit 11 Seiten erstellt“ 24,4 MB · 11 Seiten, 24,4 MB
+[HINWEIS] Alles zu einer PDF / Word-Datei (ohne Office) (0.2 s) „PDF mit 1 Seite erstellt“ 63 KB · Warnungen: Bericht.docx: Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+::warning title=Alles zu einer PDF / Word-Datei (ohne Office)::„PDF mit 1 Seite erstellt“ 63 KB · Warnungen%3A Bericht.docx%3A Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+[OK] Metadaten entfernen / JPEG: GPS, Kamera, Autor (0.1 s) 4,4 MB → 4,4 MB
+[OK] Metadaten entfernen / PNG-Textfelder (0.0 s) 
+[OK] Metadaten entfernen / PDF: Autor und Ersteller (0.0 s) Autor danach: 
+[OK] Metadaten entfernen / Word: Autor und Firma (0.1 s) 
+[OK] Schwärzen / Sensibles im Bild (1.0 s) „10 Stellen geschwärzt“ 1 Datei · 25 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Schwärzen / Sensibles in PDF (0.5 s) „10 Stellen geschwärzt“ 1 Datei · 143 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Schwärzen / Alles schwärzen (Bild) (0.0 s) „23 Stellen geschwärzt“ 1 Datei · 5 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Als ZIP packen / Ordner (0.0 s) Urlaub/Notizen.txt, Urlaub/Reiseplan.docx, Urlaub/Strand_1.jpg, Urlaub/Strand_2.jpg, Urlaub/Tag 2/Strand_3.jpg, Urlaub/Tag 2/Strand_4.jpg
+[OK] Als ZIP packen / Zwei Dateien (0.0 s) 
+[OK] Oberfläche & System / Zitrone mit Liquid Glass zeichnen (0.2 s) Glas in 72 ms berechnet, Bild: bilder/zitrone.png
+[OK] Oberfläche & System / Ziehen & Ablegen: normale Dateien (0.0 s) 
+[OK] Oberfläche & System / Ziehen & Ablegen: Anhang aus Outlook (virtuell) (0.0 s) 
+[OK] Oberfläche & System / Zwischenablage (Strg+V) (0.0 s) 
+[OK] Oberfläche & System / „Senden an“-Einträge (0.1 s) 
+[OK] Oberfläche & System / Einstellungen speichern und laden (0.0 s) 
+Fertig: 45 Tests, 0 Fehler.
