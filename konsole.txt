@@ -1,0 +1,70 @@
+CSC : warning WFO0003: Remove high DPI settings from D:\a\Mandarine\Mandarine\src\Zytrus\app.manifest and configure via Application.SetHighDpiMode API or 'ApplicationHighDpiMode' project property (https://aka.ms/winforms-warnings/wfo0003) [D:\a\Mandarine\Mandarine\src\Zytrus\Zytrus.csproj]
+Umgebung: Windows: Microsoft Windows 10.0.26100 (X64)
+Umgebung: .NET: .NET 10.0.16
+Umgebung: Texterkennung (OCR): en-US
+Umgebung: Microsoft Office: nicht installiert
+Erzeuge Testdateien …
+Testdateien fertig nach 7 s
+  IMG_4711.jpg 4,4 MB
+  12 Fotos zusammen 52,4 MB
+  Scan_6_Seiten.pdf 18,9 MB
+  Rechnung.pdf 4,5 MB
+  Bericht.docx 8,7 MB
+  scan.tif 12,4 MB
+  Export.csv 25,0 MB
+  Videos: clip_hochkant.mov 43,5 MB, clip_kurz.mp4 9,8 MB, clip_60fps.mp4 9,7 MB
+[FEHLER] E-Mail (17 MB) / Handyfoto 12 MP mit GPS, hochkant (0.2 s) Foto wurde nicht spürbar kleiner (Komprimierung greift erst über dem Limit) · „1 Datei bereit“ 4,4 MB → 4,4 MB · 4,4 MB → 4,4 MB
+::error title=E-Mail (17 MB) / Handyfoto 12 MP mit GPS%2C hochkant::Foto wurde nicht spürbar kleiner (Komprimierung greift erst über dem Limit) · „1 Datei bereit“ 4%2C4 MB → 4%2C4 MB · 4%2C4 MB → 4%2C4 MB
+[OK] E-Mail (17 MB) / 12 Fotos (~55 MB) → ZIP unter 17 MB (1.9 s) „ZIP bereit · 12 Dateien“ 52,4 MB → 11,1 MB · 52,4 MB → 11,1 MB
+[OK] E-Mail (17 MB) / Ordner „Urlaub“ (Fotos, Word, Text) (0.7 s) „ZIP bereit · 6 Dateien“ 26,2 MB → 4,2 MB · Urlaub/Notizen.txt, Urlaub/Reiseplan.docx, Urlaub/Strand_1.jpg, Urlaub/Strand_2.jpg, Urlaub/Tag 2/Strand_3.jpg, Urlaub/Tag 2/Strand_4.jpg
+[OK] E-Mail (17 MB) / ZIP-Datei mit Fotos (0.9 s) „ZIP bereit · 6 Dateien“ 26,2 MB → 4,2 MB
+[OK] E-Mail (17 MB) / Scan-PDF 6 Seiten (1.0 s) „1 Datei bereit“ 18,9 MB → 2,1 MB · 18,9 MB → 2,1 MB
+[FEHLER] E-Mail (17 MB) / PDF mit Text und Bild (0.0 s) PDF wurde nicht spürbar kleiner · „Passt bereits“ 4,5 MB – Original wird verwendet · 4,5 MB → 4,5 MB
+::error title=E-Mail (17 MB) / PDF mit Text und Bild::PDF wurde nicht spürbar kleiner · „Passt bereits“ 4%2C5 MB – Original wird verwendet · 4%2C5 MB → 4%2C5 MB
+[FEHLER] E-Mail (17 MB) / Word-Datei mit 2 Fotos (0.0 s) Word-Datei wurde nicht spürbar kleiner · „Passt bereits“ 8,7 MB – Original wird verwendet · 8,7 MB → 8,7 MB
+::error title=E-Mail (17 MB) / Word-Datei mit 2 Fotos::Word-Datei wurde nicht spürbar kleiner · „Passt bereits“ 8%2C7 MB – Original wird verwendet · 8%2C7 MB → 8%2C7 MB
+[OK] E-Mail (17 MB) / Kleines Bild (100 KB) (0.0 s) „Passt bereits“ 63 KB – Original wird verwendet
+[OK] E-Mail (17 MB) / PNG-Bildschirmfoto (0.0 s) „1 Datei bereit“ 165 KB → 165 KB · Bildschirmfoto_email.png: 165 KB → 165 KB
+[OK] E-Mail (17 MB) / PNG mit Transparenz (0.0 s) „Passt bereits“ 293 KB – Original wird verwendet
+[OK] E-Mail (17 MB) / TIFF und BMP → JPEG (0.1 s) „2 Dateien bereit“ 15,5 MB → 1,3 MB
+[FEHLER] E-Mail (17 MB) / Große CSV-Tabelle (25 MB) (0.0 s) Tabelle bleibt über 17 MB (wird nicht gepackt) · „Passt bereits“ 25,0 MB – Original wird verwendet · Warnungen: Ziel von 17 MB nicht ganz erreicht – nicht komprimierbare Dateien sind zu groß. / Größer als 17 MB – evtl. lehnt der Mailserver ab. · Export.csv 25,0 MB
+::error title=E-Mail (17 MB) / Große CSV-Tabelle (25 MB)::Tabelle bleibt über 17 MB (wird nicht gepackt) · „Passt bereits“ 25%2C0 MB – Original wird verwendet · Warnungen%3A Ziel von 17 MB nicht ganz erreicht – nicht komprimierbare Dateien sind zu groß. / Größer als 17 MB – evtl. lehnt der Mailserver ab. · Export.csv 25%2C0 MB
+[OK] E-Mail (17 MB) / Video 30 s Full HD, hochkant (MOV) (10.1 s) „1 Datei bereit“ 43,5 MB → 15,1 MB · 43,5 MB → 15,1 MB, 1280×720, Drehung 270° (Quelle 270°), 30 fps, Ton: ja
+[FEHLER] E-Mail (17 MB) / Kurzes Video mit hoher Bitrate (passt schon) (0.0 s) Video wurde nicht spürbar kleiner · „Passt bereits“ 9,8 MB – Original wird verwendet · 9,8 MB → 9,8 MB
+::error title=E-Mail (17 MB) / Kurzes Video mit hoher Bitrate (passt schon)::Video wurde nicht spürbar kleiner · „Passt bereits“ 9%2C8 MB – Original wird verwendet · 9%2C8 MB → 9%2C8 MB
+[OK] E-Mail (17 MB) / Video 60 fps ohne Ton, Ziel 3 MB (2.4 s) „1 Datei bereit“ 9,7 MB → 2,9 MB · 9,7 MB → 2,9 MB, 30 fps
+[OK] E-Mail (17 MB) / Video 30 s mit Ton, knappes Ziel 2 MB (5.5 s) „1 Datei bereit“ 43,5 MB → 1,9 MB · 1,9 MB, 640×360
+[OK] E-Mail (17 MB) / Gemischt: Foto, PDF, Word, Video (10.4 s) „4 Dateien bereit“ 75,5 MB → 16,2 MB · 75,5 MB → 16,2 MB in 4 Datei(en)
+[FEHLER] Extra klein (6 MB) / Handyfoto 12 MP (0.1 s) „Extra klein“ verkleinert das Foto nicht · „1 Datei bereit“ 4,4 MB → 4,4 MB · 4,4 MB → 4,4 MB, 3024×4032
+::error title=Extra klein (6 MB) / Handyfoto 12 MP::„Extra klein“ verkleinert das Foto nicht · „1 Datei bereit“ 4%2C4 MB → 4%2C4 MB · 4%2C4 MB → 4%2C4 MB%2C 3024×4032
+[OK] Extra klein (6 MB) / 12 Fotos (2.3 s) „ZIP bereit · 12 Dateien“ 52,4 MB → 4,9 MB
+[OK] Extra klein (6 MB) / Scan-PDF 6 Seiten (0.7 s) „1 Datei bereit“ 18,9 MB → 2,1 MB · 18,9 MB → 2,1 MB
+[OK] Extra klein (6 MB) / Video 30 s Full HD (8.0 s) „1 Datei bereit“ 43,5 MB → 5,6 MB · 5,6 MB, 960×540
+[OK] In JPEG umwandeln / PNG mit Transparenz (0.1 s) „In JPEG umgewandelt“ 1 Datei · 109 KB
+[OK] In JPEG umwandeln / TIFF (0.1 s) 12,4 MB → 1,2 MB
+[OK] In JPEG umwandeln / PDF → ein Bild pro Seite (0.5 s) „In JPEG umgewandelt“ 2 Dateien · 184 KB
+[HINWEIS] In JPEG umwandeln / Word-Datei (ohne Office) (0.2 s) „In JPEG umgewandelt“ 1 Datei · 67 KB · Warnungen: Bericht.docx: Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+::warning title=In JPEG umwandeln / Word-Datei (ohne Office)::„In JPEG umgewandelt“ 1 Datei · 67 KB · Warnungen%3A Bericht.docx%3A Microsoft Office nicht gefunden – nur Vorschaubild. · ⚠ Ohne Office nur Vorschaubild
+[OK] In JPEG umwandeln / Video → Vorschaubild (0.2 s) „In JPEG umgewandelt“ 1 Datei · 125 KB
+[OK] In PNG umwandeln / JPEG hochkant (1.1 s) 3024×4032, 12,3 MB
+[OK] In PNG umwandeln / PDF → ein Bild pro Seite (0.4 s) 
+[FEHLER] Alles zu einer PDF / 3 Bilder + 2 PDFs (0.3 s) InvalidOperationException: The document was already saved and cannot be modified anymore. Saving a document converts its in-memory representation into a PDF file or stream. This can only be done once. After that process the in-memory representation is outdated and protected against further modification.
+::error title=Alles zu einer PDF / 3 Bilder + 2 PDFs::InvalidOperationException%3A The document was already saved and cannot be modified anymore. Saving a document converts its in-memory representation into a PDF file or stream. This can only be done once. After that process the in-memory representation is outdated and protected against further modification.
+[FEHLER] Alles zu einer PDF / Word-Datei (ohne Office) (0.1 s) InvalidOperationException: The document was already saved and cannot be modified anymore. Saving a document converts its in-memory representation into a PDF file or stream. This can only be done once. After that process the in-memory representation is outdated and protected against further modification.
+::error title=Alles zu einer PDF / Word-Datei (ohne Office)::InvalidOperationException%3A The document was already saved and cannot be modified anymore. Saving a document converts its in-memory representation into a PDF file or stream. This can only be done once. After that process the in-memory representation is outdated and protected against further modification.
+[OK] Metadaten entfernen / JPEG: GPS, Kamera, Autor (0.1 s) 4,4 MB → 4,4 MB
+[OK] Metadaten entfernen / PNG-Textfelder (0.0 s) 
+[OK] Metadaten entfernen / PDF: Autor und Ersteller (0.0 s) Autor danach: 
+[OK] Metadaten entfernen / Word: Autor und Firma (0.0 s) 
+[OK] Schwärzen / Sensibles im Bild (0.5 s) „10 Stellen geschwärzt“ 1 Datei · 25 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Schwärzen / Sensibles in PDF (0.5 s) „10 Stellen geschwärzt“ 1 Datei · 143 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Schwärzen / Alles schwärzen (Bild) (0.1 s) „23 Stellen geschwärzt“ 1 Datei · 5 KB · Warnungen: Bitte vor dem Versand kurz prüfen – Texterkennung ist nie perfekt.
+[OK] Als ZIP packen / Ordner (0.0 s) Urlaub/Notizen.txt, Urlaub/Reiseplan.docx, Urlaub/Strand_1.jpg, Urlaub/Strand_2.jpg, Urlaub/Tag 2/Strand_3.jpg, Urlaub/Tag 2/Strand_4.jpg
+[OK] Als ZIP packen / Zwei Dateien (0.0 s) 
+[OK] Oberfläche & System / Zitrone mit Liquid Glass zeichnen (0.2 s) Glas in 66 ms berechnet, Bild: bilder/zitrone.png
+[OK] Oberfläche & System / Ziehen & Ablegen: normale Dateien (0.0 s) 
+[OK] Oberfläche & System / Ziehen & Ablegen: Anhang aus Outlook (virtuell) (0.0 s) 
+[OK] Oberfläche & System / Zwischenablage (Strg+V) (0.0 s) 
+[OK] Oberfläche & System / „Senden an“-Einträge (0.1 s) 
+[OK] Oberfläche & System / Einstellungen speichern und laden (0.0 s) 
+Fertig: 45 Tests, 8 Fehler.
